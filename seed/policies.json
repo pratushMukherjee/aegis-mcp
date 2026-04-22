@@ -1,0 +1,27 @@
+[
+  {
+    "id": "POL-001",
+    "title": "Data Handling and Classification",
+    "body": "All information assets must be classified as Public, Internal, Confidential, or Restricted. Restricted data must be encrypted at rest using FIPS 140-3 validated modules and in transit via TLS 1.3. Exports of Restricted data require dual approval from the data owner and the CISO. Retention schedules for each tier are defined in the records-management program."
+  },
+  {
+    "id": "POL-002",
+    "title": "Incident Response Plan",
+    "body": "The Incident Response Plan follows NIST SP 800-61r2 phases: Preparation, Detection and Analysis, Containment/Eradication/Recovery, and Post-Incident Activity. Severity levels map to response SLAs: Critical (15 min), High (1 hr), Medium (4 hr), Low (next business day). The Incident Commander has authority to disconnect affected systems without prior change-board approval during Containment."
+  },
+  {
+    "id": "POL-003",
+    "title": "AI and Machine Learning Usage",
+    "body": "Generative AI systems may only be used with approved providers and must route through the corporate AI Gateway. Prompts and completions are logged for audit. Classified, ITAR, or export-controlled data must never be sent to third-party LLMs. Agentic systems must enforce input-guardrails (prompt-injection defense), output-guardrails (PII redaction), and tool-call allowlists. All agent runs must emit OpenTelemetry spans tagged with tenant, user, and model."
+  },
+  {
+    "id": "POL-004",
+    "title": "Access Control and Least Privilege",
+    "body": "Access is granted per the principle of least privilege. All production access requires MFA, time-bound role elevation, and a ticketed justification. Privileged sessions are recorded. Quarterly access reviews are mandatory for system owners. Terminated employees have access revoked within 30 minutes of HR notification."
+  },
+  {
+    "id": "POL-005",
+    "title": "Third-Party Risk Management",
+    "body": "All third-party vendors handling company data must complete an annual security questionnaire, provide a SOC 2 Type II report, and sign a data-processing addendum. Tiered risk ratings drive reassessment cadence: Tier 1 vendors (critical) are reviewed semiannually, Tier 2 annually, and Tier 3 every 24 months. Subprocessor changes require 30 days advance notice."
+  }
+]

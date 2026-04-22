@@ -1,0 +1,82 @@
+[
+  {
+    "id": "INC-1001",
+    "title": "Anomalous outbound traffic on perimeter firewall",
+    "severity": "high",
+    "description": "The perimeter firewall logged a 400% spike in outbound TCP traffic to an unknown AS between 02:14 and 02:47 UTC. Traffic was blocked by the default egress policy but the source host DC-WEB-04 was flagged for forensic review.",
+    "system": "perimeter-firewall",
+    "date": "2026-04-03"
+  },
+  {
+    "id": "INC-1002",
+    "title": "Failed privilege escalation on jump host",
+    "severity": "med",
+    "description": "User account j.doe attempted sudo escalation 12 times in under 60 seconds on jumphost-prod-02. PAM locked the account. No lateral movement observed after containment.",
+    "system": "identity",
+    "date": "2026-04-05"
+  },
+  {
+    "id": "INC-1003",
+    "title": "Suspicious DNS tunneling indicators",
+    "severity": "high",
+    "description": "Zeek sensors detected TXT record queries with high entropy payloads from workstation WS-331 to a lookalike domain. Traffic blocked at DNS sinkhole. Endpoint isolated for imaging.",
+    "system": "network",
+    "date": "2026-04-07"
+  },
+  {
+    "id": "INC-1004",
+    "title": "Misconfigured S3 bucket public read",
+    "severity": "critical",
+    "description": "Internal audit surfaced an S3 bucket holding classified-adjacent logs with a public-read ACL. Bucket locked down within 9 minutes. No external access observed in access logs for the prior 30 days.",
+    "system": "cloud-storage",
+    "date": "2026-04-09"
+  },
+  {
+    "id": "INC-1005",
+    "title": "Perimeter firewall rule drift from baseline",
+    "severity": "low",
+    "description": "Drift detection flagged 3 firewall rules on fw-edge-01 diverging from the Git-tracked baseline. Operator had pushed rules during a change window without ticket. Reverted and ticketed retroactively.",
+    "system": "perimeter-firewall",
+    "date": "2026-04-12"
+  },
+  {
+    "id": "INC-1006",
+    "title": "Phishing email with credential harvesting link",
+    "severity": "med",
+    "description": "14 users received a phishing email impersonating the IT helpdesk. 2 users clicked the link. No credentials submitted. IOCs blocked across email gateway and proxy.",
+    "system": "email-gateway",
+    "date": "2026-04-14"
+  },
+  {
+    "id": "INC-1007",
+    "title": "Ransomware pattern detected on file server",
+    "severity": "critical",
+    "description": "EDR flagged rapid-encrypt behavior on share FS-08 from host WS-211. Host isolated within 45 seconds. Shadow copies intact. Restoration complete from snapshot.",
+    "system": "endpoint",
+    "date": "2026-04-16"
+  },
+  {
+    "id": "INC-1008",
+    "title": "Unauthorized USB device enumeration",
+    "severity": "low",
+    "description": "Endpoint policy flagged a USB mass-storage device inserted into a workstation in a restricted lab. Device blocked by DLP. User notified supervisor within the SOP window.",
+    "system": "endpoint",
+    "date": "2026-04-17"
+  },
+  {
+    "id": "INC-1009",
+    "title": "Anomalous login from foreign geolocation",
+    "severity": "high",
+    "description": "Federated identity provider logged a successful login for user s.miller from a country not on the approved travel list. Session terminated, MFA reset, and step-up challenge required.",
+    "system": "identity",
+    "date": "2026-04-18"
+  },
+  {
+    "id": "INC-1010",
+    "title": "Perimeter firewall HA failover event",
+    "severity": "med",
+    "description": "fw-edge-02 failed over to fw-edge-03 after an ASIC fault. Failover completed in 1.2s with no dropped sessions per session-table logs. RMA submitted for the faulty unit.",
+    "system": "perimeter-firewall",
+    "date": "2026-04-20"
+  }
+]
